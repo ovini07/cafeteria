@@ -13,6 +13,13 @@ body {
   max-width: 1200px;
 }
 
+.texto-btn{
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+
 .cards-title {
   font-size: 2.5rem;
   font-weight: bold;

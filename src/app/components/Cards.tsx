@@ -1,33 +1,33 @@
+'use client'
 import { cafes } from "@/data/Produtos";
+import useAlert from "../hooks/useAlerts";
 import "./Cards.css";
+import HeartLike from "./HeartLike";
 
 export default function Cards() {
-  return (
-    <section className="cards-section">
-      <h1 className="cards-title">Nosso Café</h1>
-
-      <div className="cards-container">
-        {cafes.map((product, index) => (
-          <article key={index} className="card">
-            <div className="card-image-wrapper">
-              <img
-                className="card-image"
-                src={product.image}
-                alt={`Café ${product.title}`}
-              />
-            </div>
-
-            <div className="card-content">
-              <h3 className="card-title">{product.title}</h3>
-              <p className="card-description">{product.description}</p>
-
-              <button className="card-button">
-                Comprar : {product.price}
-              </button>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
+    const {confirmAlert, doubleAlert } = useAlert();
+    return (
+        <section className="cards-section">
+            <h1 className="cards-title">BOLOS DE POTE</h1>
+            <main className="cards-container">
+                {cafes.map((product, index) => (
+                    <div key={index} className="card">
+                        <div className="card-image-wrapper">
+                            <img className="card-image" src={product.image} alt={product.title} />
+                        </div>
+                        <div className="card-content">
+                            <div>
+                                <div className="texto-btn">
+                                    <h3 className="card-title">{product.title}</h3>
+                                    <HeartLike initialCount={product.like}/>
+                                </div>
+                                <p className="card-description">{product.description}</p>
+                            </div>
+                            <button className="card-button" onClick={()=> doubleAlert()}>Comprar : {product.price}</button>
+                        </div>
+                    </div>
+                ))}
+            </main>
+        </section>
+    );
 }
